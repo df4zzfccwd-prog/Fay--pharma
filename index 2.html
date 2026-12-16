@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Respiratory drug cards</title>
+<meta name="claude:search" content="A study cheat sheet of colourful flash-style cards, one per respiratory drug from two pharmacology units: bronchodilators and anti-inflammatory agents. Each card lists the class, use, key side effects and one teaching point, grouped by drug family colour. Similar to a revision poster or flashcard sheet.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;700;800&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fbfaf7,#16181d);--ink:light-dark(#22252b,#eceef2);--soft:light-dark(#5d636e,#a6adb9);--card:light-dark(#fff,#20232a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Nunito,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{margin:0;line-height:1.1}
+.wrap{max-width:1100px;margin:auto;padding:0 16px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+header{padding:28px 0 18px}
+header h1{font-size:34px;font-weight:800}
+header p{margin:6px 0 0;color:var(--soft)}
+.legend{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.legend span{font-size:13px;font-weight:700;padding:4px 10px;border-radius:99px;color:#fff}
+.mode{display:flex;gap:8px;margin-top:16px;flex-wrap:wrap}
+.mode button{font:inherit;font-weight:800;min-height:44px;padding:0 18px;border-radius:99px;border:2px solid #2f6fde;background:transparent;color:inherit;cursor:pointer}
+.mode button[aria-pressed=true]{background:#2f6fde;color:#fff}
+</style>
+<header class="wrap">
+  <h1>Respiratory drug cards</h1>
+  <p>Units 3 + 4 · ★ = starred on your slides · doses removed</p>
+  <div class="legend" id="legend"></div>
+  <div class="mode"><button id="bQuiz" aria-pressed="false">Flashcard mode</button><button id="bShow" aria-pressed="true">Show all</button></div>
+</header>
+
+<style>
+.rules{background:#2f6fde;color:#fff;padding:22px 0;margin:6px 0 8px}
+.rules h2{font-size:22px;margin-bottom:12px}
+.rules ul{margin:0;padding:0;list-style:none;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:10px}
+.rules li{background:rgb(255 255 255/.14);border-radius:14px;padding:10px 14px;font-weight:700}
+</style>
+<section class="rules">
+  <div class="wrap">
+    <h2>6 rules to never forget</h2>
+    <ul>
+      <li>Never a LABA alone in asthma — always with ICS</li>
+      <li>Never combine ipratropium + tiotropium</li>
+      <li>Steroids are never for rescue (they work on genes, slowly)</li>
+      <li>Never stop systemic steroids suddenly (HPA risk after ~3 weeks)</li>
+      <li>Rinse, gargle, spit after every ICS dose</li>
+      <li>β2 agonists raise cAMP · anticholinergics block M3</li>
+    </ul>
+  </div>
+</section>
+
+<style>
+.fam{padding:22px 0 6px}
+.fam h2{font-size:24px;display:flex;align-items:center;gap:10px}
+.fam h2 i{width:14px;height:14px;border-radius:50%;display:inline-block}
+.fam .how{color:var(--soft);margin:4px 0 12px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,280px),1fr));gap:14px}
+.c{background:var(--card);border-radius:18px;padding:16px;border-top:6px solid var(--k);box-shadow:0 2px 10px rgb(0 0 0/.06)}
+.c h3{font-size:20px;font-weight:800}
+.tag{display:inline-block;margin:6px 0 8px;font-size:13px;font-weight:800;padding:2px 10px;border-radius:99px;background:color-mix(in srgb,var(--k) 18%,transparent);color:var(--k)}
+.c ul{margin:0;padding-left:18px}
+.c li{margin:3px 0}
+.c b{color:var(--k)}
+.star{color:#e8a400}
+.tip{margin-top:10px;font-size:14px;background:color-mix(in srgb,var(--k) 10%,transparent);border-radius:10px;padding:8px 10px}
+.c{cursor:pointer;transition:transform .25s}
+.c:active{transform:scale(.98)}
+.q{display:none;margin-top:10px;font-size:14px;font-weight:700;color:var(--soft)}
+body.quiz .c:not(.open) .back{display:none}
+body.quiz .c:not(.open) .q{display:block}
+body.quiz .c:not(.open){display:flex;flex-direction:column;justify-content:center;min-height:150px;text-align:center}
+body.quiz .c.open .back{animation:fl .3s}
+@keyframes fl{from{opacity:0;transform:rotateX(70deg)}to{opacity:1;transform:none}}
+</style>
+<main class="wrap" id="cards"></main>
+
+<style>
+footer{color:var(--soft);font-size:13px;padding:24px 0 36px}
+</style>
+<footer class="wrap">Made from your Unit 3 and Unit 4 slides. Crossed-out parts are left out.</footer>
+
+<script>
+{
+const S='<span class="star">★</span>';
+const F=[
+{n:'β2 agonists',k:'#2f6fde',star:1,how:'Activate β2 → ↑cAMP → muscle relaxes',d:[
+ {n:'Salbutamol',t:'SABA · rescue',p:['Onset ~5 min · lasts 4–6 h','For attacks + before exercise','Side effects: tremor, fast heart, <b>low K⁺</b> '+S],tip:'Needed more than ~3×/week = asthma not controlled'},
+ {n:'Formoterol',t:'LABA · fast',p:['Onset minutes · lasts ~12 h','Asthma only with ICS (can be reliever in ICS combo)','QT prolongation at high doses'],tip:'F = Fast'},
+ {n:'Salmeterol',t:'LABA · slow',p:['Onset 10–20 min · lasts ~12 h','Maintenance only, never rescue','Muscle cramps'],tip:'S = Slow'}]},
+{n:'Anticholinergics',k:'#8a4fd8',how:'Block M3 → stop vagal contraction + mucus',d:[
+ {n:'Ipratropium',t:'SAMA',p:['Onset ~15 min · lasts 3–6 h','Add-on to SABA in acute attack','Dry mouth, eye pain if mist hits eyes'],tip:'Keep mist away from eyes'},
+ {n:'Tiotropium',t:'LAMA · once daily',p:['Onset ~30 min · lasts ~24 h','COPD maintenance','Dry mouth, constipation, <b>urinary retention</b> '+S],tip:"Don't swallow the capsule"}]},
+{n:'Xanthines',k:'#e0702b',how:'Inhibit PDE + block adenosine',d:[
+ {n:'Theophylline',t:'Add-on only',p:['Narrow safety margin, slow onset','Nausea, vomiting, arrhythmia, seizures','↑ level: ciprofloxacin, erythromycin · ↓ level: smoking'],tip:S+' Same time daily; report nausea or palpitations'}]},
+{n:'Corticosteroids',k:'#1f9d6b',how:'Switch off inflammation genes (NF-κB, AP-1)',d:[
+ {n:'Fluticasone (ICS)',t:'Daily controller '+S,p:[S+' Reduces cytokines, eosinophils, mucus',S+' Days–weeks to work → not rescue',S+' Thrush, hoarseness · long term: cataract, bones'],tip:'Rinse, gargle, spit + use a spacer'},
+ {n:'Prednisolone',t:'Oral · attacks',p:['5-day course → no taper needed','High sugar, BP, mood, weight','Monitor <b>glucose</b> '+S],tip:'Morning, with food; finish the course'},
+ {n:'Methylpred / Hydrocortisone',t:'IV · severe',p:['Severe attack or can\'t swallow','Works within hours','Watch glucose, BP, K⁺, infection'],tip:'Carry a steroid alert card'}]},
+{n:'Leukotriene modifiers',k:'#d6457f',how:'Stop leukotrienes (bronchoconstriction + mucus)',d:[
+ {n:'Montelukast',t:'Blocks receptor',p:['Add-on in asthma, exercise, allergic rhinitis','<b>Boxed warning:</b> mood, sleep, self-harm thoughts'],tip:'Not rescue · does not replace ICS'},
+ {n:'Zileuton',t:'Blocks enzyme',p:['Stops leukotriene production','Less commonly used'],tip:'Monitor liver enzymes'}]},
+{n:'Biologics',k:'#0f8f9c',how:'Injections (SC) for severe disease only',d:[
+ {n:'Omalizumab '+S,t:'Anti-IgE',p:['Severe allergic asthma'],tip:'Keep in fridge, never freeze'},
+ {n:'Mepolizumab '+S,t:'Anti-IL-5',p:['Severe eosinophilic asthma'],tip:'Rotate injection site'},
+ {n:'Benralizumab',t:'Anti-IL-5 receptor',p:['Severe eosinophilic asthma']},
+ {n:'Dupilumab',t:'Anti-IL-4 receptor',p:['Type 2 asthma; COPD with eosinophils']}]}
+];
+document.getElementById('legend').innerHTML=F.map(f=>`<span style="background:${f.k}">${f.n}</span>`).join('');
+document.getElementById('cards').innerHTML=F.map(f=>`<section class="fam" style="--k:${f.k}"><h2><i style="background:${f.k}"></i>${f.n}${f.star?' '+S:''}</h2><p class="how">${f.how}</p><div class="grid">${f.d.map(d=>`<div class="c" tabindex="0"><h3>${d.n}</h3><p class="q">${f.n} · tap to reveal</p><div class="back"><span class="tag">${d.t}</span><ul>${d.p.map(x=>`<li>${x}</li>`).join('')}</ul>${d.tip?`<div class="tip">${d.tip}</div>`:''}</div></div>`).join('')}</div></section>`).join('');
+const bq=document.getElementById('bQuiz'),bs=document.getElementById('bShow');
+const setMode=q=>{document.body.classList.toggle('quiz',q);bq.setAttribute('aria-pressed',q);bs.setAttribute('aria-pressed',!q);document.querySelectorAll('.c.open').forEach(c=>c.classList.remove('open'))};
+bq.onclick=()=>setMode(true);bs.onclick=()=>setMode(false);
+const flip=c=>{if(document.body.classList.contains('quiz'))c.classList.toggle('open')};
+document.getElementById('cards').addEventListener('click',e=>{const c=e.target.closest('.c');if(c)flip(c)});
+document.getElementById('cards').addEventListener('keydown',e=>{if((e.key==='Enter'||e.key===' ')&&e.target.classList.contains('c')){e.preventDefault();flip(e.target)}});
+}
+</script>
+</body>
+</html>
